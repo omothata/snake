@@ -5,8 +5,12 @@ function initialize(){
     const canvas = document.getElementById('gameCanvas');
     const cont = canvas.getContext("2d");
 
-    cont.fillStyle = '#FFFFFF';
-    cont.fillRect(0, 0, 300, 300);
+    function clearCanvas(){
+        cont.fillStyle = '#FFFFFF';
+         cont.fillRect(0, 0, 300, 300);
+    }
+    
+    clearCanvas();
 
     //Snake creation
     // We use an array to allow us to track the snake's movement
