@@ -40,10 +40,10 @@ function initialize(){
     }
 
 // automating snake movement
-function main() {setTimeout(function onTick() {clearCanvas(); advanceSnake(); drawSnake(); main();},100)}
+function main() {setTimeout(function onTick() {clearCanvas(); drawFood(); advanceSnake(); drawSnake(); main();},100)}
 
 main();
-
+createFood();
   
 document.addEventListener('keydown', function(e) {
   if (e.key === 'ArrowLeft'){
@@ -55,7 +55,26 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'ArrowDown') {dx = 0; dy = 10;};  
 });
 
+// Generating food for the snake (randomly)
+function randomTen(min, max) {
+    return Math.round(Math.random()*((max-min)+min)/10)*10;
+}
 
+function createFood() {
+    foodX=randomTen(0, gameCanvas.width -10);
+    foodY= randomTen(0, gameCanvas.height-10);
+    snake.forEach(function isFoodOnSnake(part){
+        const foodIsOnSnake = part.x == foodX&& part.y==foodY;
+        if(foodIsOnSnake) createFood();
+    });
+}
+
+function drawFood() {
+    cont.fillStyle = 'red';
+    cont.strokeStyle = 'darkred';
+    cont.fillRect(foodX, foodY, 10,10);
+    cont.strokeRect(foodX, foodY, 10, 10);
+}
 
 }
 
