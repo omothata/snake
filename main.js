@@ -15,6 +15,7 @@ function initialize(){
     //Snake creation
     // We use an array to allow us to track the snake's movement
     let snake = [{x: 150, y: 150},  {x: 140, y: 150},  {x: 130, y: 150},  {x: 120, y: 150},  {x: 110, y: 150},];
+    let score = 0;
 
     function drawSnakePart(snakePart){
 
@@ -36,7 +37,12 @@ function initialize(){
     function advanceSnake(){
         const head = {x: snake[0].x + dx, y: snake[0].y + dy};
         snake.unshift(head);
-        snake.pop();
+        const didEatFood = snake[0].x === foodX && snake[0].y === foodY;
+        if(didEatFood) {
+            score+=10;
+            document.getElementById('score').innerHTML = score;
+            createFood();
+        } else {snake.pop();}
     }
 
 // automating snake movement
@@ -44,15 +50,24 @@ function main() {setTimeout(function onTick() {clearCanvas(); drawFood(); advanc
 
 main();
 createFood();
+
+const Direction = "right"
   
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'ArrowLeft'){
+  if (e.key === 'ArrowLeft' && Direction!= "right"){
     dx = -10;
     dy = 0;
+    Direction = "left";
   };
-  if (e.key === 'ArrowRight') {dx = 10; dy=0;};
-  if (e.key === 'ArrowUp'){dx = 0; dy = -10;};
-  if (e.key === 'ArrowDown') {dx = 0; dy = 10;};  
+  if (e.key === 'ArrowRight' && Direction!= "left") {dx = 10; dy=0;
+    Direction = "right";
+  };
+  if (e.key === 'ArrowUp' && Direction!= "down"){dx = 0; dy = -10;
+    Direction = "up";
+  };
+  if (e.key === 'ArrowDown' && Direction!= "up") {dx = 0; dy = 10;
+    Direction = "down";
+  };  
 });
 
 // Generating food for the snake (randomly)
