@@ -35,7 +35,7 @@ function initialize(){
 
 
     function clearCanvas(){
-        cont.fillStyle = '#FFFFFF';
+        cont.fillStyle = '#fff3b0';
          cont.fillRect(0, 0, 300, 300);
     }
     
@@ -43,8 +43,8 @@ function initialize(){
     // Snake creation
     function drawSnakePart(snakePart){
 
-       cont.fillStyle='#ff3';
-       cont.strokeStyle = '#f07'; 
+       cont.fillStyle='#e5a657';
+       cont.strokeStyle = '#b53324'; 
        cont.fillRect(snakePart.x, snakePart.y, 10, 10);
        cont.strokeRect(snakePart.x, snakePart.y, 10, 10);
     }
@@ -92,8 +92,8 @@ function createFood() {
 }
 
 function drawFood() {
-    cont.fillStyle = 'red';
-    cont.strokeStyle = 'darkred';
+    cont.fillStyle = '#ed6335';
+    cont.strokeStyle = '#e9311a';
     cont.fillRect(foodX, foodY, 10,10);
     cont.strokeRect(foodX, foodY, 10, 10);
 }
