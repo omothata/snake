@@ -31,20 +31,31 @@ function initialize(){
     drawSnake();
 
     //Enabling the snake to move
-    function advanceSnake(dx, dy){
+    let dx = 10; //starting move is to the right
+    let dy = 0;  // No vertical movement
+    function advanceSnake(){
         const head = {x: snake[0].x + dx, y: snake[0].y + dy};
         snake.unshift(head);
         snake.pop();
-        drawSnake();
     }
-    
-    document.addEventListener('keydown', function(e) {
-  if (e.key === 'ArrowLeft')  advanceSnake(-10, 0);
-  if (e.key === 'ArrowRight') advanceSnake(10, 0);
-  if (e.key === 'ArrowUp')    advanceSnake(0, -10);
-  if (e.key === 'ArrowDown')  advanceSnake(0, 10);
+
+// automating snake movement
+function main() {setTimeout(function onTick() {clearCanvas(); advanceSnake(); drawSnake(); main();},100)}
+
+main();
+
+  
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowLeft'){
+    dx = -10;
+    dy = 0;
+  };
+  if (e.key === 'ArrowRight') {dx = 10; dy=0;};
+  if (e.key === 'ArrowUp'){dx = 0; dy = -10;};
+  if (e.key === 'ArrowDown') {dx = 0; dy = 10;};  
 });
-    
+
+
 
 }
 
